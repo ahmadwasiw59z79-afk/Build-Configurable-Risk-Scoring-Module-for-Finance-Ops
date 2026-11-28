@@ -45,5 +45,6 @@ Measured with `npm run perf` (`tests/perf/perf.test.ts`): 10,000 validate-and-ev
 | ---------- | ------- | -------------- | ----------------------------------------------- | -------- |
 | 2026-11-28 | 60.9 ms | 6.1 µs         | Intel Xeon @ 2.10 GHz, 2 vCPU (cloud container) | v22.23.5 |
 | 2026-11-28 | 62.3 ms | 6.2 µs         | same                                            | same     |
+| 2026-11-28 | 53.1 ms | 5.3 µs         | Apple M3, 8 cores (macOS laptop)                | v26.13.0 |
 
 This is a **sample workload, not a production claim**. It measures pure in-memory computation on one machine. It says nothing about rendering, a real network, larger rule sets, or concurrent use.

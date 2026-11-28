@@ -12,6 +12,7 @@ A reviewer loads (or types) a **synthetic** applicant profile. The app applies a
 
 - a **reproducible score** (0–100, higher = more review attention),
 - **factor-level explanations** that add up exactly to the score,
+- a **score composition scale** showing each matched factor as a segment on the 0–100 axis, with band edges and the flag threshold,
 - a **review-priority band** and a separate **high-risk human-review flag** with its reasons,
 - the **rule-set version**, the **evaluation timestamp** (UTC) and a random evaluation id,
 - an **allowlisted JSON or CSV export** with no applicant values in it,
@@ -107,18 +108,20 @@ Invalid rule-set fixtures live in `fixtures/invalid-configs/` (10 files, each wi
 
 ### Test results
 
-Latest `npm run verify` from a fresh clone (2026-11-28, Node 22.23.5, Linux):
+Latest `npm run verify` from a fresh clone (`git clone … && npm ci && npm run verify`, 2026-11-28, Node v26.13.0, macOS on Apple M3). Exit code 0.
 
-| Stage                                    | Result                                                                                                                                                       |
-| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| typecheck, lint                          | pass (0 warnings)                                                                                                                                            |
-| validate:config                          | 2/2 rule-set files valid                                                                                                                                     |
-| Vitest                                   | **288 tests in 15 files, all passing**                                                                                                                       |
-| Coverage `src/domain` + `src/validation` | **100% lines** (threshold 95%)                                                                                                                               |
-| Coverage all of `src/`                   | 95.1% lines                                                                                                                                                  |
-| Playwright                               | **31 passed, 1 skipped** (11d keyboard journey runs in Chromium only) across Chromium + WebKit                                                               |
-| axe                                      | 0 serious/critical violations in empty, editing, stale, invalid, complete, flagged, confirm-clear, configError, exportError and mobile and comparison states |
-| `npm audit --omit=dev`                   | 0 vulnerabilities                                                                                                                                            |
+| Stage                                    | Result                                                                                                                                 |
+| ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| typecheck, lint                          | pass (0 warnings)                                                                                                                      |
+| validate:config                          | 2/2 rule-set files valid                                                                                                               |
+| Vitest                                   | **302 tests in 18 files, all passing**                                                                                                 |
+| Coverage `src/domain` + `src/validation` | **100% lines** (78/78 and 191/191; threshold 95%)                                                                                      |
+| Coverage all of `src/`                   | 95.2% lines                                                                                                                            |
+| Playwright                               | **33 passed, 1 skipped** (11d keyboard journey runs in Chromium only) across Chromium + WebKit                                         |
+| axe                                      | 0 serious/critical violations in empty, editing, stale, invalid, complete, flagged, confirm-clear, configError, exportError and mobile |
+| `npm audit --omit=dev`                   | 0 vulnerabilities                                                                                                                      |
+
+Earlier run on Linux (Node 22.23.5) passed the same suite before the score composition scale was added.
 
 Requirement-to-test mapping: [docs/TRACEABILITY.md](docs/TRACEABILITY.md).
 
