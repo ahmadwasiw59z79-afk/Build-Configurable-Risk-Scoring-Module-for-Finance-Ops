@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://g495.example/ruleset.schema.json",
+  "title": "G495 rule set (structural layer)",
+  "description": "Structural validation for rule-set files. Cross-references, ordering and sums are checked by the semantic validator in src/validation/configValidator.ts.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "ruleSetVersion",
+    "status",
+    "approvedBy",
+    "approvedOn",
+    "inputSchemaVersion",
+    "description",
+    "score",
+    "riskBands",
+    "highRisk",
+    "missingData",
+    "rules"
+  ],
+  "properties": {
+    "schemaVersion": { "type": "string" },
+    "ruleSetVersion": {
+      "type": "string",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)$"
+    },
+    "status": { "enum": ["illustrative", "draft", "signed_off"] },
+    "approvedBy": { "type": ["string", "null"] },
+    "approvedOn": { "type": ["string", "null"] },
+    "inputSchemaVersion": { "type": "string" },
+    "description": { "type": "string" },
+    "score": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["direction", "min", "max", "aggregation"],
+      "properties": {
+        "direction": { "const": "higher_is_more_risk" },
+        "min": { "type": "integer" },
+        "max": { "type": "integer" },
+        "aggregation": { "const": "sum_of_matched_weights" }
+      }
+    },
+    "riskBands": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "label", "min", "meaning"],
+        "properties": {
+          "id": { "type": "string" },
+          "label": { "type": "string" },
+          "min": { "type": "integer" },
+          "meaning": { "type": "string" }
+        }
+      }
+    },
+    "highRisk": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scoreAtOrAbove", "triggerRuleIds"],
+      "properties": {
+        "scoreAtOrAbove": { "type": "integer" },
+        "triggerRuleIds": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "missingData": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["optionalField"],
+      "properties": {
+        "optionalField": { "const": "unavailable" }
+      }
+    },
+    "rules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "field",
+          "operator",
+          "value",
+          "weight",
+          "explanation",
+          "enabled"
+        ],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "field": { "type": "string" },
+          "operator": { "type": "string" },
+          "value": {
+            "anyOf": [
+              { "type": "number" },
+              { "type": "string" },
+              { "type": "array", "items": { "type": "string" } },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["min", "max"],
+                "properties": {
+                  "min": { "type": "number" },
+                  "max": { "type": "number" }
+                }
+              }
+            ]
+          },
+          "weight": { "type": "number" },
+          "explanation": { "type": "string" },
+          "enabled": { "type": "boolean" }
+        }
+      }
+    }
+  }
+}

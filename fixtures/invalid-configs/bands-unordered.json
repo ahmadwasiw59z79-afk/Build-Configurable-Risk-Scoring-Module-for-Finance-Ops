@@ -1,0 +1,137 @@
+{
+  "schemaVersion": "1.0",
+  "ruleSetVersion": "0.0.1",
+  "status": "illustrative",
+  "approvedBy": null,
+  "approvedOn": null,
+  "inputSchemaVersion": "1.0",
+  "description": "INVALID DEMO (BANDS_NOT_ASCENDING). Illustrative example for OJT demonstration. Not policy. Not a validated predictive model.",
+  "score": {
+    "direction": "higher_is_more_risk",
+    "min": 0,
+    "max": 100,
+    "aggregation": "sum_of_matched_weights"
+  },
+  "riskBands": [
+    {
+      "id": "low",
+      "label": "Low review priority",
+      "min": 0,
+      "meaning": "Few configured risk factors matched."
+    },
+    {
+      "id": "elevated",
+      "label": "Elevated review priority",
+      "min": 60,
+      "meaning": "Many or heavily weighted factors matched."
+    },
+    {
+      "id": "moderate",
+      "label": "Moderate review priority",
+      "min": 30,
+      "meaning": "Several configured risk factors matched."
+    }
+  ],
+  "highRisk": {
+    "scoreAtOrAbove": 70,
+    "triggerRuleIds": ["R-DELINQ-SEVERE"]
+  },
+  "missingData": {
+    "optionalField": "unavailable"
+  },
+  "rules": [
+    {
+      "id": "R-DTI-HIGH",
+      "name": "High debt-to-income",
+      "field": "debtToIncomeRatio",
+      "operator": "gte",
+      "value": 40,
+      "weight": 20,
+      "explanation": "Debt payments are 40% or more of income.",
+      "enabled": true
+    },
+    {
+      "id": "R-DTI-MOD",
+      "name": "Moderate debt-to-income",
+      "field": "debtToIncomeRatio",
+      "operator": "between",
+      "value": {
+        "min": 30,
+        "max": 40
+      },
+      "weight": 10,
+      "explanation": "Debt payments are at least 30% and under 40% of income.",
+      "enabled": true
+    },
+    {
+      "id": "R-UTIL-HIGH",
+      "name": "High credit utilization",
+      "field": "creditUtilization",
+      "operator": "gte",
+      "value": 75,
+      "weight": 15,
+      "explanation": "Revolving credit use is 75% of limit or higher.",
+      "enabled": true
+    },
+    {
+      "id": "R-DELINQ-ANY",
+      "name": "Recent delinquency",
+      "field": "delinquenciesLast24Months",
+      "operator": "gte",
+      "value": 1,
+      "weight": 10,
+      "explanation": "At least one late payment in the last 24 months.",
+      "enabled": true
+    },
+    {
+      "id": "R-DELINQ-SEVERE",
+      "name": "Repeated delinquency",
+      "field": "delinquenciesLast24Months",
+      "operator": "gte",
+      "value": 3,
+      "weight": 10,
+      "explanation": "Three or more late payments in the last 24 months. Triggers human review.",
+      "enabled": true
+    },
+    {
+      "id": "R-TENURE-SHORT",
+      "name": "Short employment tenure",
+      "field": "monthsAtCurrentEmployer",
+      "operator": "lt",
+      "value": 12,
+      "weight": 10,
+      "explanation": "Under 12 months with the current employer.",
+      "enabled": true
+    },
+    {
+      "id": "R-EMP-NONE",
+      "name": "No current employment",
+      "field": "employmentType",
+      "operator": "in",
+      "value": ["unemployed"],
+      "weight": 10,
+      "explanation": "No current employment income reported.",
+      "enabled": true
+    },
+    {
+      "id": "R-HISTORY-THIN",
+      "name": "Thin credit history",
+      "field": "creditHistoryMonths",
+      "operator": "lt",
+      "value": 24,
+      "weight": 10,
+      "explanation": "Credit history shorter than 24 months.",
+      "enabled": true
+    },
+    {
+      "id": "R-INCOME-LOW",
+      "name": "Lower income",
+      "field": "annualIncome",
+      "operator": "lt",
+      "value": 300000,
+      "weight": 5,
+      "explanation": "Annual income below ₹3,00,000.",
+      "enabled": true
+    }
+  ]
+}

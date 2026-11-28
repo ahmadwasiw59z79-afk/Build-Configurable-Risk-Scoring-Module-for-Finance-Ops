@@ -1,0 +1,34 @@
+/* G495 design tokens — mirrors the G495 editorial presentation. */
+:root {
+  --ink: #1e2927; /* dark forest — dark panels, primary text */
+  --ink-2: #2d3a36; /* raised surface on dark */
+  --ink-3: #35423e; /* hairlines on dark */
+  --paper: #f7f5ef; /* page background */
+  --paper-2: #f2ece1; /* warm cream — text on dark, subtle fills */
+  --rule: #d0d3cc; /* hairline rules on light */
+  --rule-soft: #e9e9e2;
+  --muted: #5e6b67; /* secondary text — 5.1:1 on paper */
+  --accent: #b24c32; /* rust — eyebrows, numerals, flag, focus — 4.8:1 on paper */
+  --accent-ink: #ffffff;
+
+  /* Derived for the dark result panel (contrast checked ≥ 4.5:1 on --ink). */
+  --muted-on-dark: #a9b3ae; /* 7.0:1 on ink */
+  --accent-on-dark: #e2836a; /* 5.1:1 on ink */
+
+  /* Inter Display = Inter's optical-size axis at display size (self-hosted). */
+  --font-display: 'Inter Display', 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --radius: 0px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  --content-max: 1280px;
+  --focus: 2px solid var(--accent);
+}

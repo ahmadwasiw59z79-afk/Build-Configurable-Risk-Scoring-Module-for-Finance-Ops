@@ -1,0 +1,87 @@
+{
+  "inputSchemaVersion": "1.0",
+  "status": "illustrative",
+  "currency": "INR",
+  "fields": [
+    {
+      "id": "annualIncome",
+      "label": "Annual income",
+      "type": "number",
+      "unit": "INR / year",
+      "min": 0,
+      "max": 100000000,
+      "decimals": 0,
+      "required": true,
+      "help": "Gross annual income. Digits only, no commas or symbols."
+    },
+    {
+      "id": "debtToIncomeRatio",
+      "label": "Debt-to-income ratio",
+      "type": "number",
+      "unit": "%",
+      "min": 0,
+      "max": 100,
+      "decimals": 2,
+      "required": true,
+      "help": "Monthly debt payments ÷ monthly gross income × 100."
+    },
+    {
+      "id": "creditUtilization",
+      "label": "Credit utilization",
+      "type": "number",
+      "unit": "%",
+      "min": 0,
+      "max": 100,
+      "decimals": 2,
+      "required": true,
+      "help": "Revolving balance ÷ revolving limit × 100."
+    },
+    {
+      "id": "monthsAtCurrentEmployer",
+      "label": "Time at current employer",
+      "type": "integer",
+      "unit": "months",
+      "min": 0,
+      "max": 600,
+      "decimals": 0,
+      "required": true,
+      "help": "Whole months."
+    },
+    {
+      "id": "delinquenciesLast24Months",
+      "label": "Delinquencies (last 24 months)",
+      "type": "integer",
+      "unit": "count",
+      "min": 0,
+      "max": 50,
+      "decimals": 0,
+      "required": true,
+      "help": "Payments 30+ days late in the last 24 months."
+    },
+    {
+      "id": "employmentType",
+      "label": "Employment type",
+      "type": "enum",
+      "unit": null,
+      "required": true,
+      "help": "Select one.",
+      "options": [
+        { "value": "salaried", "label": "Salaried" },
+        { "value": "self_employed", "label": "Self-employed" },
+        { "value": "unemployed", "label": "Unemployed" },
+        { "value": "retired", "label": "Retired" }
+      ]
+    },
+    {
+      "id": "creditHistoryMonths",
+      "label": "Length of credit history",
+      "type": "integer",
+      "unit": "months",
+      "min": 0,
+      "max": 600,
+      "decimals": 0,
+      "required": false,
+      "help": "Optional. If blank, related rules show \"Data not provided\"."
+    }
+  ]
+}

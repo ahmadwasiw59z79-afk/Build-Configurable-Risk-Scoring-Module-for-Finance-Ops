@@ -1,0 +1,391 @@
+{
+  "fixtureSetVersion": "1.0",
+  "notice": "SYNTHETIC. Invented values for testing and demonstration only. Not real people.",
+  "inputSchemaVersion": "1.0",
+  "profiles": [
+    {
+      "id": "FX-01",
+      "label": "Typical profile",
+      "purpose": "Normal journey. One moderate factor matches.",
+      "profile": {
+        "annualIncome": 900000,
+        "debtToIncomeRatio": 32,
+        "creditUtilization": 45,
+        "monthsAtCurrentEmployer": 36,
+        "delinquenciesLast24Months": 0,
+        "employmentType": "salaried",
+        "creditHistoryMonths": 84
+      },
+      "expected": {
+        "1.0.0": {
+          "score": 10,
+          "riskBand": "low",
+          "highRisk": false,
+          "highRiskReasons": [],
+          "matched": ["R-DTI-MOD"],
+          "unavailable": []
+        },
+        "1.1.0": {
+          "score": 10,
+          "riskBand": "low",
+          "highRisk": false,
+          "highRiskReasons": [],
+          "matched": ["R-DTI-MOD"],
+          "unavailable": []
+        }
+      }
+    },
+    {
+      "id": "FX-02a",
+      "label": "Just below thresholds",
+      "purpose": "AC-02: values just under the DTI 40 and utilization 75 thresholds do not match the ≥ rules.",
+      "profile": {
+        "annualIncome": 900000,
+        "debtToIncomeRatio": 39.99,
+        "creditUtilization": 74.99,
+        "monthsAtCurrentEmployer": 36,
+        "delinquenciesLast24Months": 0,
+        "employmentType": "salaried",
+        "creditHistoryMonths": 84
+      },
+      "expected": {
+        "1.0.0": {
+          "score": 10,
+          "riskBand": "low",
+          "highRisk": false,
+          "highRiskReasons": [],
+          "matched": ["R-DTI-MOD"],
+          "unavailable": []
+        },
+        "1.1.0": {
+          "score": 25,
+          "riskBand": "low",
+          "highRisk": false,
+          "highRiskReasons": [],
+          "matched": ["R-DTI-MOD", "R-UTIL-HIGH"],
+          "unavailable": []
+        }
+      }
+    },
+    {
+      "id": "FX-02b",
+      "label": "Exactly at thresholds",
+      "purpose": "AC-02: ≥ matches at the threshold; between is max-exclusive so R-DTI-MOD does not match at 40.",
+      "profile": {
+        "annualIncome": 900000,
+        "debtToIncomeRatio": 40,
+        "creditUtilization": 75,
+        "monthsAtCurrentEmployer": 36,
+        "delinquenciesLast24Months": 0,
+        "employmentType": "salaried",
+        "creditHistoryMonths": 84
+      },
+      "expected": {
+        "1.0.0": {
+          "score": 35,
+          "riskBand": "moderate",
+          "highRisk": false,
+          "highRiskReasons": [],
+          "matched": ["R-DTI-HIGH", "R-UTIL-HIGH"],
+          "unavailable": []
+        },
+        "1.1.0": {
+          "score": 35,
+          "riskBand": "moderate",
+          "highRisk": false,
+          "highRiskReasons": [],
+          "matched": ["R-DTI-HIGH", "R-UTIL-HIGH"],
+          "unavailable": []
+        }
+      }
+    },
+    {
+      "id": "FX-02c",
+      "label": "Just above thresholds",
+      "purpose": "AC-02: values just over the thresholds match the ≥ rules.",
+      "profile": {
+        "annualIncome": 900000,
+        "debtToIncomeRatio": 40.01,
+        "creditUtilization": 75.01,
+        "monthsAtCurrentEmployer": 36,
+        "delinquenciesLast24Months": 0,
+        "employmentType": "salaried",
+        "creditHistoryMonths": 84
+      },
+      "expected": {
+        "1.0.0": {
+          "score": 35,
+          "riskBand": "moderate",
+          "highRisk": false,
+          "highRiskReasons": [],
+          "matched": ["R-DTI-HIGH", "R-UTIL-HIGH"],
+          "unavailable": []
+        },
+        "1.1.0": {
+          "score": 35,
+          "riskBand": "moderate",
+          "highRisk": false,
+          "highRiskReasons": [],
+          "matched": ["R-DTI-HIGH", "R-UTIL-HIGH"],
+          "unavailable": []
+        }
+      }
+    },
+    {
+      "id": "FX-03",
+      "label": "Band lower edge",
+      "purpose": "AC-02: a score of exactly 30 is in the Moderate band (lower-inclusive).",
+      "profile": {
+        "annualIncome": 900000,
+        "debtToIncomeRatio": 40,
+        "creditUtilization": 45,
+        "monthsAtCurrentEmployer": 6,
+        "delinquenciesLast24Months": 0,
+        "employmentType": "salaried",
+        "creditHistoryMonths": 84
+      },
+      "expected": {
+        "1.0.0": {
+          "score": 30,
+          "riskBand": "moderate",
+          "highRisk": false,
+          "highRiskReasons": [],
+          "matched": ["R-DTI-HIGH", "R-TENURE-SHORT"],
+          "unavailable": []
+        },
+        "1.1.0": {
+          "score": 30,
+          "riskBand": "moderate",
+          "highRisk": false,
+          "highRiskReasons": [],
+          "matched": ["R-DTI-HIGH", "R-TENURE-SHORT"],
+          "unavailable": []
+        }
+      }
+    },
+    {
+      "id": "FX-04",
+      "label": "High-risk via trigger rule",
+      "purpose": "AC-07: R-DELINQ-SEVERE triggers human review even though the score is below 70.",
+      "profile": {
+        "annualIncome": 600000,
+        "debtToIncomeRatio": 45,
+        "creditUtilization": 85,
+        "monthsAtCurrentEmployer": 8,
+        "delinquenciesLast24Months": 4,
+        "employmentType": "salaried",
+        "creditHistoryMonths": 60
+      },
+      "expected": {
+        "1.0.0": {
+          "score": 65,
+          "riskBand": "elevated",
+          "highRisk": true,
+          "highRiskReasons": [
+            {
+              "type": "trigger_rule",
+              "ruleId": "R-DELINQ-SEVERE"
+            }
+          ],
+          "matched": [
+            "R-DTI-HIGH",
+            "R-UTIL-HIGH",
+            "R-DELINQ-ANY",
+            "R-DELINQ-SEVERE",
+            "R-TENURE-SHORT"
+          ],
+          "unavailable": []
+        },
+        "1.1.0": {
+          "score": 65,
+          "riskBand": "elevated",
+          "highRisk": true,
+          "highRiskReasons": [
+            {
+              "type": "trigger_rule",
+              "ruleId": "R-DELINQ-SEVERE"
+            }
+          ],
+          "matched": [
+            "R-DTI-HIGH",
+            "R-UTIL-HIGH",
+            "R-DELINQ-ANY",
+            "R-DELINQ-SEVERE",
+            "R-TENURE-SHORT"
+          ],
+          "unavailable": []
+        }
+      }
+    },
+    {
+      "id": "FX-05",
+      "label": "High-risk via score",
+      "purpose": "AC-07: score ≥ 70 triggers human review; no trigger rule matches.",
+      "profile": {
+        "annualIncome": 200000,
+        "debtToIncomeRatio": 45,
+        "creditUtilization": 90,
+        "monthsAtCurrentEmployer": 3,
+        "delinquenciesLast24Months": 1,
+        "employmentType": "unemployed",
+        "creditHistoryMonths": 12
+      },
+      "expected": {
+        "1.0.0": {
+          "score": 80,
+          "riskBand": "elevated",
+          "highRisk": true,
+          "highRiskReasons": [
+            {
+              "type": "score_threshold",
+              "threshold": 70
+            }
+          ],
+          "matched": [
+            "R-DTI-HIGH",
+            "R-UTIL-HIGH",
+            "R-DELINQ-ANY",
+            "R-TENURE-SHORT",
+            "R-EMP-NONE",
+            "R-HISTORY-THIN",
+            "R-INCOME-LOW"
+          ],
+          "unavailable": []
+        },
+        "1.1.0": {
+          "score": 80,
+          "riskBand": "elevated",
+          "highRisk": true,
+          "highRiskReasons": [
+            {
+              "type": "score_threshold",
+              "threshold": 70
+            }
+          ],
+          "matched": [
+            "R-DTI-HIGH",
+            "R-UTIL-HIGH",
+            "R-DELINQ-ANY",
+            "R-TENURE-SHORT",
+            "R-EMP-NONE",
+            "R-HISTORY-THIN",
+            "R-INCOME-LOW"
+          ],
+          "unavailable": []
+        }
+      }
+    },
+    {
+      "id": "FX-06",
+      "label": "Missing optional field",
+      "purpose": "Credit history omitted: R-HISTORY-THIN shows \"Data not provided\" with weight 0.",
+      "profile": {
+        "annualIncome": 900000,
+        "debtToIncomeRatio": 32,
+        "creditUtilization": 45,
+        "monthsAtCurrentEmployer": 36,
+        "delinquenciesLast24Months": 0,
+        "employmentType": "salaried"
+      },
+      "expected": {
+        "1.0.0": {
+          "score": 10,
+          "riskBand": "low",
+          "highRisk": false,
+          "highRiskReasons": [],
+          "matched": ["R-DTI-MOD"],
+          "unavailable": ["R-HISTORY-THIN"]
+        },
+        "1.1.0": {
+          "score": 10,
+          "riskBand": "low",
+          "highRisk": false,
+          "highRiskReasons": [],
+          "matched": ["R-DTI-MOD"],
+          "unavailable": ["R-HISTORY-THIN"]
+        }
+      }
+    },
+    {
+      "id": "FX-07",
+      "label": "Tuning example",
+      "purpose": "AC-03: utilization 72 crosses the tuned 1.1.0 threshold only.",
+      "profile": {
+        "annualIncome": 900000,
+        "debtToIncomeRatio": 40,
+        "creditUtilization": 72,
+        "monthsAtCurrentEmployer": 36,
+        "delinquenciesLast24Months": 0,
+        "employmentType": "salaried",
+        "creditHistoryMonths": 84
+      },
+      "expected": {
+        "1.0.0": {
+          "score": 20,
+          "riskBand": "low",
+          "highRisk": false,
+          "highRiskReasons": [],
+          "matched": ["R-DTI-HIGH"],
+          "unavailable": []
+        },
+        "1.1.0": {
+          "score": 35,
+          "riskBand": "moderate",
+          "highRisk": false,
+          "highRiskReasons": [],
+          "matched": ["R-DTI-HIGH", "R-UTIL-HIGH"],
+          "unavailable": []
+        }
+      }
+    },
+    {
+      "id": "FX-08",
+      "label": "Invalid input",
+      "purpose": "AC-04: out-of-range DTI, negative tenure and missing employment type block scoring.",
+      "profile": {
+        "annualIncome": 900000,
+        "debtToIncomeRatio": 140,
+        "creditUtilization": 45,
+        "monthsAtCurrentEmployer": -2,
+        "delinquenciesLast24Months": 0,
+        "creditHistoryMonths": 84
+      },
+      "expected": {
+        "1.0.0": {
+          "blocked": true,
+          "issues": [
+            {
+              "field": "debtToIncomeRatio",
+              "code": "OUT_OF_RANGE"
+            },
+            {
+              "field": "monthsAtCurrentEmployer",
+              "code": "NEGATIVE"
+            },
+            {
+              "field": "employmentType",
+              "code": "REQUIRED"
+            }
+          ]
+        },
+        "1.1.0": {
+          "blocked": true,
+          "issues": [
+            {
+              "field": "debtToIncomeRatio",
+              "code": "OUT_OF_RANGE"
+            },
+            {
+              "field": "monthsAtCurrentEmployer",
+              "code": "NEGATIVE"
+            },
+            {
+              "field": "employmentType",
+              "code": "REQUIRED"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "unknown-field.json": "UNKNOWN_FIELD",
+  "unknown-operator.json": "UNKNOWN_OPERATOR",
+  "negative-weight.json": "INVALID_WEIGHT",
+  "fractional-weight.json": "INVALID_WEIGHT",
+  "missing-version.json": "MISSING_VERSION",
+  "bands-unordered.json": "BANDS_NOT_ASCENDING",
+  "weight-sum-exceeds.json": "WEIGHT_SUM_EXCEEDS_RANGE",
+  "duplicate-rule-id.json": "DUPLICATE_RULE_ID",
+  "trigger-unknown-rule.json": "HIGH_RISK_TRIGGER_UNKNOWN_RULE",
+  "between-inverted.json": "INVALID_BETWEEN_BOUNDS"
+}
