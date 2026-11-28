@@ -33,6 +33,9 @@ function cspPlugin(): Plugin {
 }
 
 export default defineConfig({
+  // GitHub Pages serves the app from /<repo>/; the deploy workflow sets PAGES_BASE.
+  // Local dev, preview and the E2E suite keep the default root path.
+  base: process.env.PAGES_BASE ?? '/',
   plugins: [react(), cspPlugin()],
   build: {
     sourcemap: false,

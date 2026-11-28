@@ -22,6 +22,12 @@ A reviewer loads (or types) a **synthetic** applicant profile. The app applies a
 
 More screenshots: [empty](docs/screenshots/empty.png) · [stale result](docs/screenshots/stale.png) · [invalid input](docs/screenshots/invalid-fx08.png) · [configuration error](docs/screenshots/config-error.png) · [mobile](docs/screenshots/mobile-fx05.png) · [version comparison](docs/screenshots/compare-fx07.png)
 
+### Live demo
+
+**https://ahmadwasiw59z79-afk.github.io/Build-Configurable-Risk-Scoring-Module-for-Finance-Ops/**
+
+Synthetic data only; nothing you type leaves the browser. Every push to `main` re-deploys it through `.github/workflows/deploy-pages.yml`, which runs the typecheck, rule-set validation and unit tests first and deploys nothing if any fail. Add `?demo=config-error` to the link to see a rule set fail closed.
+
 ### Quick start
 
 Requires Node ≥ 22.12 (see `.nvmrc`).
